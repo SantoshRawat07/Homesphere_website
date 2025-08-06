@@ -10,9 +10,16 @@ import Subscribe from "./components/Subscribe/Subscribe";
 import Testimonials from "./components/Testimonials/Testimonials";
 import Footer from "./components/Footer/Footer";
 import Popup from "./components/Popup/Popup";
+import TrendingProductSlider from "./components/Products/Treadingproduct";
+
+import { ProductsData } from "./components/Products/Products";
 
 const App = () => {
   const [orderPopup, setOrderPopup] = React.useState(false);
+  const [products, setProducts] = React.useState(() => {
+    const stored = localStorage.getItem('products');
+    return stored ? JSON.parse(stored) : ProductsData;
+  });
 
   const handleOrderPopup = () => {
     setOrderPopup(!orderPopup);
@@ -29,13 +36,13 @@ const App = () => {
 
   return (
     <div className="bg-white dark:bg-gray-900 dark:text-white duration-200">
-      <Navbar handleOrderPopup={handleOrderPopup} />
+      <Navbar handleOrderPopup={handleOrderPopup} products={products} setProducts={setProducts} />
       <Hero handleOrderPopup={handleOrderPopup} />
-      <Products />
+      <Products products={products} />
       <TopProducts handleOrderPopup={handleOrderPopup} />
       <Banner />
+      <TrendingProductSlider/>
       <Subscribe />
-      <Products />
       <Testimonials />
       <Footer />
       <Popup orderPopup={orderPopup} setOrderPopup={setOrderPopup} />

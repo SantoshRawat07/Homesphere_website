@@ -5,26 +5,26 @@ const TestimonialData = [
   {
     id: 1,
     name: "Victor",
-    text: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque reiciendis inventore iste ratione ex alias quis magni at optio",
-    img: "https://picsum.photos/101/101",
+    text: "The quality of products and fast delivery exceeded my expectations. Highly recommended for home shopping!",
+    img: "https://i.pinimg.com/736x/eb/76/a4/eb76a46ab920d056b02d203ca95e9a22.jpg",
   },
   {
     id: 2,
     name: "Satya Nadella",
-    text: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque reiciendis inventore iste ratione ex alias quis magni at optio",
+    text: "Excellent customer service and a great selection of appliances. I found everything I needed for my new home.",
     img: "https://picsum.photos/102/102",
   },
   {
     id: 3,
     name: "Virat Kohli",
-    text: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque reiciendis inventore iste ratione ex alias quis magni at optio",
+    text: "Smooth shopping experience and amazing deals. The furniture I ordered is stylish and comfortable.",
     img: "https://picsum.photos/104/104",
   },
   {
     id: 5,
     name: "Sachin Tendulkar",
-    text: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque reiciendis inventore iste ratione ex alias quis magni at optio",
-    img: "https://picsum.photos/103/103",
+    text: "Prompt delivery and top-notch products. Shopper is my go-to for all household needs!",
+    img: "https://i.pinimg.com/1200x/ce/76/ff/ce76ff8516f879c564d266a33b4f13c5.jpg",
   },
 ];
 
@@ -72,15 +72,14 @@ const Testimonials = () => {
       <div className="container">
         {/* header section */}
         <div className="text-center mb-10 max-w-[600px] mx-auto">
-          <p data-aos="fade-up" className="text-sm text-primary">
+          <p data-aos="fade-up" className="text-sm text-primary dark:text-primary">
             What our customers are saying
           </p>
-          <h1 data-aos="fade-up" className="text-3xl font-bold">
+          <h1 data-aos="fade-up" className="text-3xl font-bold dark:text-white">
             Testimonials
           </h1>
-          <p data-aos="fade-up" className="text-xs text-gray-400">
-            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Sit
-            asperiores modi Sit asperiores modi
+          <p data-aos="fade-up" className="text-xs text-gray-400 dark:text-gray-100">
+            Read what our customers say about their experience with our products and service.
           </p>
         </div>
 
@@ -88,9 +87,8 @@ const Testimonials = () => {
         <div data-aos="zoom-in">
           <Slider {...settings}>
             {TestimonialData.map((data) => (
-              <div className="my-6">
+              <div className="my-6" key={data.id}>
                 <div
-                  key={data.id}
                   className="flex flex-col gap-4 shadow-lg py-8 px-6 mx-4 rounded-xl dark:bg-gray-800 bg-primary/10 relative"
                 >
                   <div className="mb-4">
@@ -102,8 +100,8 @@ const Testimonials = () => {
                   </div>
                   <div className="flex flex-col items-center gap-4">
                     <div className="space-y-3">
-                      <p className="text-xs text-gray-500">{data.text}</p>
-                      <h1 className="text-xl font-bold text-black/80 dark:text-light">
+                      <p className="text-xs text-gray-500 dark:text-white">{data.text}</p>
+                      <h1 className="text-xl font-bold text-black/80 dark:text-white">
                         {data.name}
                       </h1>
                     </div>

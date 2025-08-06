@@ -1,5 +1,4 @@
 import React from "react";
-import footerLogo from "../../assets/logo.png";
 import Banner from "../../assets/website/footer-pattern.jpg";
 import {
   FaFacebook,
@@ -8,6 +7,7 @@ import {
   FaLocationArrow,
   FaMobileAlt,
 } from "react-icons/fa";
+import { AiFillHome } from "react-icons/ai";
 
 const BannerImg = {
   backgroundImage: `url(${Banner})`,
@@ -21,6 +21,23 @@ const BannerImg = {
 const FooterLinks = [
   {
     title: "Home",
+    link: "/#",
+    icon: <AiFillHome className="inline-block mr-2 text-primary" />,
+  },
+  {
+    title: "Top Rated",
+    link: "/#services",
+  },
+  {
+    title: "Kitchen",
+    link: "/#",
+  },
+  {
+    title: "Furnitures",
+    link: "/#",
+  },
+  {
+    title: "Electronics",
     link: "/#",
   },
   {
@@ -41,16 +58,15 @@ const Footer = () => {
   return (
     <div style={BannerImg} className="text-white">
       <div className="container">
-        <div data-aos="zoom-in" className="grid md:grid-cols-3 pb-44 pt-5">
+        <div className="grid md:grid-cols-3 pb-44 pt-5">
           {/* company details */}
           <div className="py-8 px-4">
             <h1 className="sm:text-3xl text-xl font-bold sm:text-left text-justify mb-3 flex items-center gap-3">
-              <img src={footerLogo} alt="" className="max-w-[50px]" />
-              Shopsy
+              <AiFillHome className="text-3xl text-primary" />
+              HOMESPHERE
             </h1>
             <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum in
-              beatae ea recusandae blanditiis veritatis.
+              Homesphere is your trusted destination for top-rated home appliances, furniture, and electronics. Enjoy quality products, great deals, and fast delivery for a better home experience.
             </p>
           </div>
 
@@ -64,10 +80,11 @@ const Footer = () => {
                 <ul className="flex flex-col gap-3">
                   {FooterLinks.map((link) => (
                     <li
-                      className="cursor-pointer hover:text-primary hover:translate-x-1 duration-300 text-gray-200"
+                      className="cursor-pointer hover:text-primary hover:translate-x-1 duration-300 text-gray-200 flex items-center"
                       key={link.title}
                     >
-                      <span>{link.title}</span>
+                      {link.icon ? link.icon : null}
+                      <a href={link.link}>{link.title}</a>
                     </li>
                   ))}
                 </ul>
@@ -81,10 +98,11 @@ const Footer = () => {
                 <ul className="flex flex-col gap-3">
                   {FooterLinks.map((link) => (
                     <li
-                      className="cursor-pointer hover:text-primary hover:translate-x-1 duration-300 text-gray-200"
+                      className="cursor-pointer hover:text-primary hover:translate-x-1 duration-300 text-gray-200 flex items-center"
                       key={link.title}
                     >
-                      <span>{link.title}</span>
+                      {link.icon ? link.icon : null}
+                      <a href={link.link}>{link.title}</a>
                     </li>
                   ))}
                 </ul>
@@ -108,11 +126,18 @@ const Footer = () => {
               <div className="mt-6">
                 <div className="flex items-center gap-3">
                   <FaLocationArrow />
-                  <p>Noida, Uttar Pradesh</p>
+                  <p>New Baneshwor, Kathmanndu</p>
                 </div>
                 <div className="flex items-center gap-3 mt-3">
                   <FaMobileAlt />
-                  <p>+91 123456789</p>
+                  <a
+                    href="https://wa.me/9779864926196?text=Can%20I%20know%20about%20the%20home%20appliances%3F"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary underline"
+                  >
+                    +977 9864926196
+                  </a>
                 </div>
               </div>
             </div>
