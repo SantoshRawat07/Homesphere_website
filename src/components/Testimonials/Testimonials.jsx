@@ -12,13 +12,13 @@ const TestimonialData = [
     id: 2,
     name: "Satya Nadella",
     text: "Excellent customer service and a great selection of appliances. I found everything I needed for my new home.",
-    img: "https://picsum.photos/102/102",
+    img: "https://i.pinimg.com/1200x/38/84/37/388437a0f50bf9b03f51afc54ccc1ad1.jpg",
   },
   {
     id: 3,
     name: "Virat Kohli",
     text: "Smooth shopping experience and amazing deals. The furniture I ordered is stylish and comfortable.",
-    img: "https://picsum.photos/104/104",
+    img: "https://i.pinimg.com/736x/8d/95/03/8d9503a77e4c21ebf0ced6c252819a0e.jpg",
   },
   {
     id: 5,

@@ -1,53 +1,43 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { IoCloseOutline } from "react-icons/io5";
 
-const Popup = ({ orderPopup, setOrderPopup }) => {
+const Popup = ({ show, setShow, message = "Success", type = "success" }) => {
+  useEffect(() => {
+    if (show) {
+      const timer = setTimeout(() => {
+        setShow(false);
+      }, 3000); // auto-close in 3 sec
+      return () => clearTimeout(timer);
+    }
+  }, [show, setShow]);
+
   return (
-    <>
-      {orderPopup && (
-        <div className="popup">
-          <div className="h-screen w-screen fixed top-0 left-0 bg-black/50 z-50 backdrop-blur-sm">
-            <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-4 shadow-md bg-white dark:bg-gray-900 rounded-md duration-200 w-[300px]">
-              {/* header */}
-              <div className="flex items-center justify-between">
-                <div>
-                  <h1>Order Now</h1>
-                </div>
-                <div>
-                  <IoCloseOutline
-                    className="text-2xl cursor-pointer "
-                    onClick={() => setOrderPopup(false)}
-                  />
-                </div>
-              </div>
-              {/* form section */}
-              <div className="mt-4">
-                <input
-                  type="text"
-                  placeholder="Name"
-                  className=" w-full rounded-full border border-gray-300 dark:border-gray-500 dark:bg-gray-800 px-2 py-1 mb-4"
-                />
-                <input
-                  type="email"
-                  placeholder="Email"
-                  className=" w-full rounded-full border border-gray-300 dark:border-gray-500 dark:bg-gray-800 px-2 py-1 mb-4"
-                />
-                <input
-                  type="text"
-                  placeholder="Address"
-                  className=" w-full rounded-full border border-gray-300 dark:border-gray-500 dark:bg-gray-800 px-2 py-1 mb-4"
-                />
-                <div className="flex justify-center">
-                  <button className="bg-gradient-to-r from-primary to-secondary hover:scale-105 duration-200 text-white py-1 px-4 rounded-full ">
-                    Order Now
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+    show && (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+        <div
+          className={`bg-white dark:bg-gray-900 text-center p-6 rounded-md shadow-lg w-[300px] relative border-l-4 ${
+            type === "success"
+              ? "border-green-500"
+              : type === "error"
+              ? "border-red-500"
+              : "border-blue-500"
+          }`}
+        >
+          <IoCloseOutline
+            className="absolute top-2 right-2 text-2xl cursor-pointer text-gray-600 hover:text-black"
+            onClick={() => setShow(false)}
+          />
+          <h2 className="text-lg font-semibold mb-2">
+            {type === "success"
+              ? "Success ✅"
+              : type === "error"
+              ? "Error ❌"
+              : "Info ℹ️"}
+          </h2>
+          <p className="text-sm text-gray-700 dark:text-gray-300">{message}</p>
         </div>
-      )}
-    </>
+      </div>
+    )
   );
 };
 

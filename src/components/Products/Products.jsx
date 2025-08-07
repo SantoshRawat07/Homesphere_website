@@ -9,6 +9,7 @@ import Img7 from "../../assets/washingmachine.jpeg";
 import Img8 from "../../assets/table.jpg";
 import { FaStar } from "react-icons/fa6";
 import { CartContext } from "../../context/CartContext";
+import Popup from "../Popup/Popup";
 
 export const ProductsData = [
   {
@@ -98,6 +99,9 @@ const Products = ({ products: adminProducts }) => {
   const [sortOrder, setSortOrder] = useState("none");
   const { addToCart } = useContext(CartContext);
   const [products, setProducts] = useState(adminProducts || ProductsData);
+  const [showPopup, setShowPopup] = useState(false);
+  const [popupMsg, setPopupMsg] = useState("");
+  const [popupType, setPopupType] = useState("success");
 
   React.useEffect(() => {
     if (adminProducts) setProducts(adminProducts);
@@ -113,8 +117,16 @@ const Products = ({ products: adminProducts }) => {
     return 0;
   });
 
+  const handleAddToCart = (data) => {
+    addToCart(data);
+    setPopupMsg(`${data.title} added to cart!`);
+    setPopupType("success");
+    setShowPopup(true);
+  };
+
   return (
     <div className="mt-14 mb-12">
+      <Popup show={showPopup} setShow={setShowPopup} message={popupMsg} type={popupType} />
       <div className="container">
         {/* Header */}
         <div className="text-center mb-10 max-w-[600px] mx-auto">
@@ -139,14 +151,14 @@ const Products = ({ products: adminProducts }) => {
           </div>
 
           {/* Sort Dropdown */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 ml-5 mt-5 md:ml-0 md:mt-0 md:justify-end w-full md:w-auto">
             <label className="text-sm font-medium dark:text-black">Sort by Price:</label>
             <select
               value={sortOrder}
               onChange={(e) => setSortOrder(e.target.value)}
               className="border px-3 py-1 rounded-md text-sm dark:text-black"
             >
-              <option value="none">Default</option>
+              <option value="none">Price</option>
               <option value="lowToHigh">Low to High</option>
               <option value="highToLow">High to Low</option>
             </select>
@@ -180,7 +192,7 @@ const Products = ({ products: adminProducts }) => {
                 <div className="flex items-center justify-between mt-2">
                   <p className="text-primary font-bold dark:text-primary">Rs. {data.price}</p>
                   <button
-                    onClick={() => addToCart(data)}
+                    onClick={() => handleAddToCart(data)}
                     className="bg-primary text-white py-1 px-4 rounded-md hover:bg-primary/80"
                   >
                     Add to Cart

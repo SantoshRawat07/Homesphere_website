@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useContext } from 'react';
+import Popup from '../Popup/Popup';
 import { FaStar } from 'react-icons/fa';
 import { CartContext } from '../../context/CartContext';
 import ImgSofa from '../../assets/sofa.jpeg';
@@ -27,6 +28,22 @@ const TrendingProductSlider = () => {
   const sliderRef = useRef(null);
   const intervalRef = useRef(null);
   const { addToCart } = useContext(CartContext);
+  const [showPopup, setShowPopup] = useState(false);
+  const [popupMsg, setPopupMsg] = useState("");
+  const [popupType, setPopupType] = useState("success");
+
+  const handleAddToCart = (product) => {
+    // Map product fields to match cart expectations
+    const cartProduct = {
+      ...product,
+      title: product.name,
+      img: product.image,
+    };
+    addToCart(cartProduct);
+    setPopupMsg(`${product.name} added to cart!`);
+    setPopupType("success");
+    setShowPopup(true);
+  };
 
   useEffect(() => {
     startAutoSlide();
@@ -57,6 +74,7 @@ const TrendingProductSlider = () => {
 
   return (
     <div className="p-4">
+      <Popup show={showPopup} setShow={setShowPopup} message={popupMsg} type={popupType} />
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-2xl font-bold ml-10">Trending Products</h2>
         <select
@@ -100,7 +118,7 @@ const TrendingProductSlider = () => {
                 <span className="text-primary font-bold">Rs. {product.price}</span>
                 <button
                   className="bg-primary text-white py-1 px-4 rounded hover:bg-primary/80 text-sm"
-                  onClick={() => addToCart(product)}
+                  onClick={() => handleAddToCart(product)}
                 >
                   Add to Cart
                 </button>

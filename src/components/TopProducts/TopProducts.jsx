@@ -1,9 +1,10 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import Img1 from "../../assets/fridge.png";
 import Img2 from "../../assets/fan.png";
 import Img3 from "../../assets/sofaa.png";
 import { FaStar } from "react-icons/fa";
 import { CartContext } from "../../context/CartContext";
+import Popup from "../Popup/Popup";
 
 const ProductsData = [
   {
@@ -33,8 +34,18 @@ const ProductsData = [
 ];
 const TopProducts = () => {
   const { addToCart } = useContext(CartContext);
+  const [showPopup, setShowPopup] = useState(false);
+  const [popupMsg, setPopupMsg] = useState("");
+  const [popupType, setPopupType] = useState("success");
+  const handleAddToCart = (data) => {
+    addToCart(data);
+    setPopupMsg(`${data.title} added to cart!`);
+    setPopupType("success");
+    setShowPopup(true);
+  };
   return (
     <div>
+      <Popup show={showPopup} setShow={setShowPopup} message={popupMsg} type={popupType} />
       <div className="container">
         {/* Header section */}
         <div className="text-left mb-24">
@@ -49,12 +60,12 @@ const TopProducts = () => {
           </p>
         </div>
         {/* Body section */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-20 md:gap-5 place-items-center">
-          {ProductsData.map((data) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 lg:gap-5 place-items-center">
+          {ProductsData.map((data, idx) => (
             <div
               key={data.id}
               data-aos="zoom-in"
-              className="rounded-2xl bg-white dark:bg-gray-800 hover:bg-black/80 dark:hover:bg-primary hover:text-white relative shadow-xl duration-300 group max-w-[300px]"
+              className={`rounded-2xl bg-white dark:bg-gray-800 hover:bg-black/80 dark:hover:bg-primary hover:text-white relative shadow-xl duration-300 group max-w-[300px]${(idx === 1 || idx === 2) ? ' mt-14' : ''}`}
             >
               {/* image section */}
               <div className="h-[100px]">
@@ -80,7 +91,7 @@ const TopProducts = () => {
                 <div className="mt-2 font-bold text-primary">Rs. {data.price}</div>
                 <button
                   className="bg-primary hover:scale-105 duration-300 text-white py-1 px-4 rounded-full mt-4 group-hover:bg-white group-hover:text-primary"
-                  onClick={() => addToCart(data)}
+                  onClick={() => handleAddToCart(data)}
                 >
                   Add to Cart
                 </button>
